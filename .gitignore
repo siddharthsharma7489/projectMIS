@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+frontend/.next/
+frontend/out/
+backend/dist/
+*.log
+npm-debug.log*
+
+# Real client data (PII) — only sample files are committed
+backend/data/*.xlsx
+!backend/data/sample-properties.xlsx
+
+# Android
+mobile/**/build/
+mobile/**/.gradle/
+mobile/**/local.properties
+mobile/.idea/
+*.apk
+*.aab
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+*.swp
+*.swo
+
+# Prisma
+backend/prisma/*.db
+backend/prisma/*.db-journal
+
+# TypeScript
+*.tsbuildinfo

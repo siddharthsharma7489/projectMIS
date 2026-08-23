@@ -1,0 +1,13 @@
+<resources>
+    <style name="Theme.UruwaBazar" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#F5821F</item>
+        <item name="colorPrimaryDark">#1B2A41</item>
+        <item name="android:statusBarColor">#1B2A41</item>
+    </style>
+
+    <style name="Theme.UruwaBazar.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#1B2A41</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/Theme.UruwaBazar</item>
+    </style>
+</resources>

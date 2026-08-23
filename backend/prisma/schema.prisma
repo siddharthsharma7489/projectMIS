@@ -1,0 +1,206 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SURVEYOR
+  CLERK
+  OFFICER
+  ADMIN
+}
+
+enum PaymentMode {
+  UPI
+  CARD
+  NETBANKING
+  COUNTER
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+}
+
+enum MutationStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+}
+
+enum GrievanceStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum AlertChannel {
+  SMS
+  WHATSAPP
+}
+
+enum AlertStatus {
+  QUEUED
+  SENT
+  FAILED
+}
+
+model User {
+  id            String   @id @default(cuid())
+  name          String
+  email         String   @unique
+  passwordHash  String
+  role          Role     @default(CLERK)
+  wardAssigned  String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  assignedMutations MutationRequest[] @relation("AssignedOfficer")
+  auditLogs         AuditLog[]
+}
+
+model Property {
+  uniqueId                  String   @id
+  uid                       Int      @unique
+  ward                      String
+  propertyCategory          String
+  propertySubCategory       String?
+  propertyName              String?
+  propertyType              String?
+  constructionType          String?
+  addressingPersonName      String?
+  addressingPersonMobile    String?
+  ownerName                 String?
+  ownerMobile               String?
+  ownerFatherName           String?
+  ownerYearOfBirth          Int?
+  ownerLiteracyLevel        String?
+  ownerReligion             String?
+  ownerCaste                String?
+  noOfMales                 Int?
+  noOfFemales               Int?
+  propertyAddress           String?
+  yearOfConstructionRange   String?
+  yearOfConstructionExact   Int?
+  areaSqft                  Float?
+  noOfRooms                 Int?
+  noOfStories               Int?
+  noOfBasementStories       Int?
+  floorNo                   Int?
+  utilityOfProperty         String?
+  solarEnergy               Boolean?
+  isElectricityRegistered   Boolean?
+  electricityId             String?
+  waterSource               String?
+  toiletType                String?
+  isRainwaterHarvesting     Boolean?
+  wasteCollection           String?
+  roadWidthCategory         String?
+  roadType                  String?
+  anyOtherUidGenerated      Boolean?
+  otherUid                  String?
+  isSlum                    Boolean?
+  longitude                 Float
+  latitude                  Float
+  totalConstructionAreaSqft Float?
+  area80PctSqft             Float?
+  openAreaSqft              Float?
+  areaAccountedMonthly      Float?
+  arv                       Float?
+  discount                  Float?
+  houseTaxRs                Float?
+  waterTaxRs                Float?
+  createdAt                 DateTime @default(now())
+  updatedAt                 DateTime @updatedAt
+
+  payments         Payment[]
+  mutationRequests MutationRequest[]
+  grievances       Grievance[]
+  alertLogs        AlertLog[]
+
+  @@index([uid])
+  @@index([ward])
+  @@index([propertyCategory])
+  @@index([latitude, longitude])
+}
+
+model Payment {
+  id             String        @id @default(cuid())
+  propertyUid    Int
+  property       Property      @relation(fields: [propertyUid], references: [uid])
+  amount         Float
+  mode           PaymentMode
+  status         PaymentStatus @default(PENDING)
+  transactionRef String?
+  paidAt         DateTime?
+  createdAt      DateTime      @default(now())
+
+  @@index([propertyUid])
+  @@index([status])
+}
+
+model MutationRequest {
+  id                String         @id @default(cuid())
+  propertyUid       Int
+  property          Property       @relation(fields: [propertyUid], references: [uid])
+  applicantName     String
+  applicantMobile   String?
+  requestType       String
+  description       String
+  status            MutationStatus @default(SUBMITTED)
+  assignedOfficerId String?
+  assignedOfficer   User?          @relation("AssignedOfficer", fields: [assignedOfficerId], references: [id])
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  @@index([propertyUid])
+  @@index([status])
+}
+
+model Grievance {
+  id          String          @id @default(cuid())
+  propertyUid Int?
+  property    Property?       @relation(fields: [propertyUid], references: [uid])
+  citizenName String
+  mobile      String
+  category    String
+  description String
+  status      GrievanceStatus @default(OPEN)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([status])
+}
+
+model AlertLog {
+  id          String       @id @default(cuid())
+  propertyUid Int?
+  property    Property?    @relation(fields: [propertyUid], references: [uid])
+  channel     AlertChannel
+  message     String
+  sentAt      DateTime     @default(now())
+  status      AlertStatus  @default(QUEUED)
+
+  @@index([propertyUid])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  action    String
+  entity    String
+  entityId  String?
+  ipAddress String?
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([entity])
+}

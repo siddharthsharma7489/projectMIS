@@ -86,27 +86,6 @@ const galleryItems: GalleryItem[] = [
     subtitle: "Public service digitalisation",
     alt: "e-Governance workshop for Common Service Centres",
   },
-  {
-    id: "csc",
-    image: "/images/gallery/gov-services.jpg",
-    title: "Citizen Services",
-    subtitle: "Common Service Centre",
-    alt: "Common Service Centre supporting citizen digital services",
-  },
-  {
-    id: "payments",
-    image: "/images/gallery/digi-payments.jpg",
-    title: "Digital Payments",
-    subtitle: "Digi-Dhan initiatives",
-    alt: "Digi-Dhan digital payments initiative event",
-  },
-  {
-    id: "inclusion",
-    image: "/images/gallery/digital-inclusion.jpg",
-    title: "Digital Inclusion",
-    subtitle: "Access to digital services",
-    alt: "Digital inclusion initiative supporting remote-area digital access",
-  },
 ];
 
 function GalleryCard({

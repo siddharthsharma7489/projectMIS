@@ -34,7 +34,7 @@ export function MisSidebar() {
     }
   }, [fetchMe]);
 
-  useEffect(() {
+  useEffect(() => {
     if (!isAuthenticated && pathname !== "/login") {
       router.push("/login");
     }

@@ -42,10 +42,36 @@
     @apply text-2xl md:text-3xl font-bold text-secondary tracking-tight;
   }
   .gov-card {
-    @apply border border-border bg-white transition-all duration-200;
+    @apply border border-border bg-white;
+    transition: box-shadow 240ms ease, border-color 240ms ease, transform 240ms ease;
   }
   .gov-card:hover {
-    @apply border-primary/40 shadow-sm;
+    @apply border-primary/30 shadow-sm;
+  }
+
+  /* About / Vision info panels — avoid text color or opacity changes on hover */
+  .gov-info-card {
+    @apply border border-border bg-white;
+    transition: box-shadow 240ms ease, border-color 240ms ease, transform 240ms ease;
+  }
+  .gov-info-card:hover {
+    border-color: hsl(var(--primary) / 0.35);
+    box-shadow: 0 6px 16px rgba(27, 42, 65, 0.08);
+    transform: translateY(-2px);
+  }
+  .gov-info-card h2,
+  .gov-info-card p,
+  .gov-info-card li,
+  .gov-info-card span {
+    transition: none;
+  }
+
+  .gallery-card {
+    border-radius: 2px;
+  }
+  .gallery-card:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
   .reveal {
     animation: fadeUp 0.35s ease-out both;

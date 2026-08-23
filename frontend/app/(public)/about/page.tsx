@@ -20,68 +20,79 @@ export default function AboutPage() {
 
       <div className="container mx-auto px-4 py-10 md:py-12 space-y-10">
         <section className="grid md:grid-cols-2 gap-6">
-          <div className="gov-card p-6 bg-red-50/40 reveal">
-            <h2 className="text-lg font-semibold text-red-900 mb-4">Current Challenges</h2>
-            <ul className="space-y-3 text-sm text-muted-foreground">
+          <div className="gov-info-card p-6 bg-[#fff7f7] reveal">
+            <h2 className="text-lg font-semibold text-[#7f1d1d] mb-4">Current Challenges</h2>
+            <ul className="space-y-3 text-sm text-[#4b5563]">
               <li className="flex gap-2">
-                <span className="text-red-600 font-bold">•</span> Manual property tax assessment and billing processes
+                <span className="text-[#b91c1c] font-bold shrink-0">•</span>
+                <span>Manual property tax assessment and billing processes</span>
               </li>
               <li className="flex gap-2">
-                <span className="text-red-600 font-bold">•</span> Operational inefficiencies in demand generation and collection
+                <span className="text-[#b91c1c] font-bold shrink-0">•</span>
+                <span>Operational inefficiencies in demand generation and collection</span>
               </li>
               <li className="flex gap-2">
-                <span className="text-red-600 font-bold">•</span> Limited visibility into ward-wise revenue and defaulters
+                <span className="text-[#b91c1c] font-bold shrink-0">•</span>
+                <span>Limited visibility into ward-wise revenue and defaulters</span>
               </li>
               <li className="flex gap-2">
-                <span className="text-red-600 font-bold">•</span> Paper-based mutation and grievance handling
+                <span className="text-[#b91c1c] font-bold shrink-0">•</span>
+                <span>Paper-based mutation and grievance handling</span>
               </li>
               <li className="flex gap-2">
-                <span className="text-red-600 font-bold">•</span> No centralized GIS mapping of assessed properties
+                <span className="text-[#b91c1c] font-bold shrink-0">•</span>
+                <span>No centralized GIS mapping of assessed properties</span>
               </li>
             </ul>
           </div>
-          <div className="gov-card p-6 bg-emerald-50/40 reveal reveal-delay-1">
-            <h2 className="text-lg font-semibold text-emerald-900 mb-4">Proposed Vision</h2>
-            <ul className="space-y-3 text-sm text-muted-foreground">
+
+          <div className="gov-info-card p-6 bg-[#f3fbf7] reveal reveal-delay-1">
+            <h2 className="text-lg font-semibold text-[#065f46] mb-4">Proposed Vision</h2>
+            <ul className="space-y-3 text-sm text-[#4b5563]">
               <li className="flex gap-2">
-                <span className="text-emerald-600 font-bold">•</span> Unified digital ecosystem for Nagar Panchayat services
+                <span className="text-[#059669] font-bold shrink-0">•</span>
+                <span>Unified digital ecosystem for Nagar Panchayat services</span>
               </li>
               <li className="flex gap-2">
-                <span className="text-emerald-600 font-bold">•</span> Citizen-centric self-service portal and mobile access
+                <span className="text-[#059669] font-bold shrink-0">•</span>
+                <span>Citizen-centric self-service portal and mobile access</span>
               </li>
               <li className="flex gap-2">
-                <span className="text-emerald-600 font-bold">•</span> Secure infrastructure with role-based staff access
+                <span className="text-[#059669] font-bold shrink-0">•</span>
+                <span>Secure infrastructure with role-based staff access</span>
               </li>
               <li className="flex gap-2">
-                <span className="text-emerald-600 font-bold">•</span> Real-time dashboards and GIS-assisted property management
+                <span className="text-[#059669] font-bold shrink-0">•</span>
+                <span>Real-time dashboards and GIS-assisted property management</span>
               </li>
               <li className="flex gap-2">
-                <span className="text-emerald-600 font-bold">•</span> Automated billing with transparent tax computation
+                <span className="text-[#059669] font-bold shrink-0">•</span>
+                <span>Automated billing with transparent tax computation</span>
               </li>
             </ul>
           </div>
         </section>
 
-        <section className="gov-card p-6 reveal">
+        <section className="gov-info-card p-6 reveal">
           <h2 className="text-lg font-semibold text-secondary mb-3">Government Initiatives Alignment</h2>
-          <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+          <p className="text-sm text-[#4b5563] leading-relaxed mb-4">
             Digital municipal services support the broader objective of accessible e-governance for
             citizens of Uttar Pradesh. This portal focuses on practical local-body workflows —
             property identification, dues awareness, online payment facilitation, mutation tracking
             and grievance registration — rather than replacing statutory office procedures.
           </p>
           <div className="grid sm:grid-cols-3 gap-3 text-sm">
-            <div className="border bg-[#fafafa] p-3">
+            <div className="border border-border bg-[#fafafa] p-3 transition-[box-shadow,transform] duration-200 hover:shadow-sm hover:-translate-y-0.5">
               <p className="font-semibold text-secondary">Transparency</p>
-              <p className="text-muted-foreground text-xs mt-1">Clear status visibility for applications and payments.</p>
+              <p className="text-[#6b7280] text-xs mt-1">Clear status visibility for applications and payments.</p>
             </div>
-            <div className="border bg-[#fafafa] p-3">
+            <div className="border border-border bg-[#fafafa] p-3 transition-[box-shadow,transform] duration-200 hover:shadow-sm hover:-translate-y-0.5">
               <p className="font-semibold text-secondary">Accountability</p>
-              <p className="text-muted-foreground text-xs mt-1">Staff actions remain scoped by role permissions.</p>
+              <p className="text-[#6b7280] text-xs mt-1">Staff actions remain scoped by role permissions.</p>
             </div>
-            <div className="border bg-[#fafafa] p-3">
+            <div className="border border-border bg-[#fafafa] p-3 transition-[box-shadow,transform] duration-200 hover:shadow-sm hover:-translate-y-0.5">
               <p className="font-semibold text-secondary">Citizen Convenience</p>
-              <p className="text-muted-foreground text-xs mt-1">Self-service options reduce unnecessary office visits.</p>
+              <p className="text-[#6b7280] text-xs mt-1">Self-service options reduce unnecessary office visits.</p>
             </div>
           </div>
         </section>

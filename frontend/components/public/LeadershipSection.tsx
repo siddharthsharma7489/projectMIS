@@ -13,14 +13,14 @@ type GalleryItem = {
   objectPosition?: string;
 };
 
-const galleryItems: GalleryItem[] = [
+const leaders: GalleryItem[] = [
   {
     id: "pm",
     image: "/images/pm-modi.jpg",
     title: "Narendra Modi",
     subtitle: "Hon'ble Prime Minister of India",
     alt: "Narendra Modi, Hon'ble Prime Minister of India",
-    objectPosition: "object-top",
+    objectPosition: "object-[center_18%]",
   },
   {
     id: "cm",
@@ -28,8 +28,11 @@ const galleryItems: GalleryItem[] = [
     title: "Yogi Adityanath",
     subtitle: "Hon'ble Chief Minister of Uttar Pradesh",
     alt: "Yogi Adityanath, Hon'ble Chief Minister of Uttar Pradesh",
-    objectPosition: "object-top",
+    objectPosition: "object-[center_16%]",
   },
+];
+
+const galleryItems: GalleryItem[] = [
   {
     id: "up-swearing",
     image: "/images/gallery/up-swearing.jpg",
@@ -109,6 +112,29 @@ const galleryItems: GalleryItem[] = [
   },
 ];
 
+function LeaderCard({ item }: { item: GalleryItem }) {
+  return (
+    <figure className="group relative aspect-[4/5] max-h-[220px] w-full overflow-hidden rounded-[3px] bg-[#e5e7eb]">
+      <Image
+        src={item.image}
+        alt={item.alt}
+        fill
+        sizes="(max-width: 640px) 45vw, 200px"
+        priority
+        className={cn(
+          "object-cover transition-transform duration-300 ease-out",
+          item.objectPosition || "object-center",
+          "group-hover:scale-[1.03]"
+        )}
+      />
+      <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-2.5 pb-2.5 pt-10">
+        <p className="text-white text-xs sm:text-sm font-semibold leading-tight">{item.title}</p>
+        <p className="text-white/90 text-[10px] sm:text-xs leading-tight mt-0.5">{item.subtitle}</p>
+      </figcaption>
+    </figure>
+  );
+}
+
 function GalleryCard({
   item,
   active,
@@ -177,11 +203,17 @@ export function LeadershipSection() {
             Leadership &amp; Uttar Pradesh Initiatives
           </h2>
           <p className="mt-1 text-xs sm:text-sm text-muted-foreground leading-relaxed">
-            Compact photo gallery of leadership and Uttar Pradesh governance initiatives. Hover or tap for captions.
+            Leadership portraits and a compact gallery of Uttar Pradesh governance initiatives. Hover or tap gallery tiles for captions.
           </p>
         </div>
 
-        <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10 gap-1 sm:gap-1.5">
+        <div className="grid grid-cols-2 gap-2 sm:gap-3 max-w-md mb-4">
+          {leaders.map((item) => (
+            <LeaderCard key={item.id} item={item} />
+          ))}
+        </div>
+
+        <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-11 gap-1 sm:gap-1.5">
           {galleryItems.map((item) => (
             <GalleryCard
               key={item.id}

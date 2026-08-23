@@ -10,11 +10,16 @@ interface FeatureCardProps {
 
 export function FeatureCard({ icon: Icon, title, description, color = "bg-primary" }: FeatureCardProps) {
   return (
-    <div className="rounded-xl border bg-white p-6 shadow-sm hover:shadow-md transition-shadow">
-      <div className={cn("inline-flex h-12 w-12 items-center justify-center rounded-lg text-white mb-4", color)}>
-        <Icon className="h-6 w-6" />
+    <div className="gov-card bg-white p-5 reveal group cursor-default">
+      <div
+        className={cn(
+          "inline-flex h-11 w-11 items-center justify-center text-white mb-4 transition-transform duration-200 group-hover:scale-[1.04]",
+          color
+        )}
+      >
+        <Icon className="h-5 w-5" />
       </div>
-      <h3 className="font-semibold text-secondary text-lg mb-2">{title}</h3>
+      <h3 className="font-semibold text-secondary text-base mb-2">{title}</h3>
       <p className="text-muted-foreground text-sm leading-relaxed">{description}</p>
     </div>
   );

@@ -25,7 +25,21 @@ export default function DashboardPage() {
     api<Summary>("/api/tax/summary").then(setSummary).catch(console.error);
   }, []);
 
-  if (!summary) return <div>Loading dashboard...</div>;
+  if (!summary) {
+    return (
+      <div className="space-y-4 reveal">
+        <h1 className="text-2xl font-bold text-secondary">Admin Dashboard</h1>
+        <p className="text-sm text-muted-foreground">Loading dashboard data...</p>
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <Card key={i} className="animate-pulse">
+              <CardContent className="pt-6 h-20 bg-muted/40" />
+            </Card>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   const stats = [
     { label: "Total Properties", value: summary.propertyCount.toLocaleString("en-IN") },
@@ -36,11 +50,11 @@ export default function DashboardPage() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 reveal">
       <h1 className="text-2xl font-bold text-secondary">Admin Dashboard</h1>
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
         {stats.map((s) => (
-          <Card key={s.label}>
+          <Card key={s.label} className="transition-shadow duration-200 hover:shadow-sm">
             <CardContent className="pt-6">
               <p className="text-xs text-muted-foreground">{s.label}</p>
               <p className="text-xl font-bold text-secondary mt-1">{s.value}</p>

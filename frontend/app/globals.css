@@ -10,21 +10,82 @@
     --secondary-foreground: 0 0% 100%;
     --background: 0 0% 100%;
     --foreground: 215 40% 18%;
-    --muted: 30 100% 97%;
-    --muted-foreground: 215 20% 45%;
-    --accent: 30 100% 97%;
+    --muted: 30 20% 96%;
+    --muted-foreground: 215 16% 40%;
+    --accent: 30 40% 96%;
     --accent-foreground: 215 40% 18%;
-    --destructive: 0 84% 60%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
+    --destructive: 0 72% 51%;
+    --border: 214 20% 88%;
+    --input: 214 20% 88%;
     --ring: 28 91% 54%;
-    --radius: 0.5rem;
+    --radius: 0.25rem;
+    --gov-saffron: #F5821F;
+    --gov-navy: #1B2A41;
+    --gov-green: #0B6E4F;
   }
 }
 
 @layer base {
   * { @apply border-border; }
-  body { @apply bg-background text-foreground; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  a, button { @apply transition-colors duration-200; }
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary/60 ring-offset-2;
+  }
+}
+
+@layer components {
+  .gov-section-title {
+    @apply text-2xl md:text-3xl font-bold text-secondary tracking-tight;
+  }
+  .gov-card {
+    @apply border border-border bg-white transition-all duration-200;
+  }
+  .gov-card:hover {
+    @apply border-primary/40 shadow-sm;
+  }
+  .reveal {
+    animation: fadeUp 0.35s ease-out both;
+  }
+  .reveal-delay-1 { animation-delay: 0.08s; }
+  .reveal-delay-2 { animation-delay: 0.16s; }
+  .reveal-delay-3 { animation-delay: 0.24s; }
+  .news-ticker {
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .news-ticker-track {
+    display: inline-block;
+    padding-left: 100%;
+    animation: ticker 28s linear infinite;
+  }
+  .news-ticker:hover .news-ticker-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-delay-1,
+  .reveal-delay-2,
+  .reveal-delay-3,
+  .news-ticker-track {
+    animation: none !important;
+  }
+  html { scroll-behavior: auto; }
 }
 
 .leaflet-container { z-index: 0; }

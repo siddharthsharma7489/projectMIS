@@ -11,7 +11,6 @@ type GalleryItem = {
   subtitle: string;
   alt: string;
   objectPosition?: string;
-  featured?: boolean;
 };
 
 const galleryItems: GalleryItem[] = [
@@ -22,7 +21,6 @@ const galleryItems: GalleryItem[] = [
     subtitle: "Hon'ble Prime Minister of India",
     alt: "Narendra Modi, Hon'ble Prime Minister of India",
     objectPosition: "object-top",
-    featured: true,
   },
   {
     id: "cm",
@@ -31,7 +29,54 @@ const galleryItems: GalleryItem[] = [
     subtitle: "Hon'ble Chief Minister of Uttar Pradesh",
     alt: "Yogi Adityanath, Hon'ble Chief Minister of Uttar Pradesh",
     objectPosition: "object-top",
-    featured: true,
+  },
+  {
+    id: "up-swearing",
+    image: "/images/gallery/up-swearing.jpg",
+    title: "Uttar Pradesh Administration",
+    subtitle: "Government formation ceremony, Lucknow",
+    alt: "Uttar Pradesh government swearing-in ceremony in Lucknow",
+    objectPosition: "object-center",
+  },
+  {
+    id: "up-investors",
+    image: "/images/gallery/up-investors.jpg",
+    title: "UP Investors Summit",
+    subtitle: "Investment and development initiatives in Uttar Pradesh",
+    alt: "UP Investors Summit 2018 in Lucknow, Uttar Pradesh",
+    objectPosition: "object-center",
+  },
+  {
+    id: "up-expressway",
+    image: "/images/gallery/up-expressway.jpg",
+    title: "Infrastructure Development",
+    subtitle: "Expressway development in Uttar Pradesh",
+    alt: "Eastern Peripheral Expressway dedication event in Uttar Pradesh",
+    objectPosition: "object-center",
+  },
+  {
+    id: "up-highway",
+    image: "/images/gallery/up-highway.jpg",
+    title: "Road Connectivity",
+    subtitle: "National highway projects in Uttar Pradesh",
+    alt: "National highway foundation event in Saharanpur, Uttar Pradesh",
+    objectPosition: "object-center",
+  },
+  {
+    id: "up-lucknow",
+    image: "/images/gallery/up-lucknow.jpg",
+    title: "State Leadership Visit",
+    subtitle: "Official engagement in Lucknow, Uttar Pradesh",
+    alt: "Official welcome at Lucknow, Uttar Pradesh",
+    objectPosition: "object-center",
+  },
+  {
+    id: "up-science",
+    image: "/images/gallery/up-science.jpg",
+    title: "Science & Innovation",
+    subtitle: "India International Science Festival, Lucknow",
+    alt: "India International Science Festival curtain raiser in Lucknow, Uttar Pradesh",
+    objectPosition: "object-center",
   },
   {
     id: "digital-india",
@@ -86,10 +131,7 @@ function GalleryCard({
 }) {
   return (
     <figure
-      className={cn(
-        "gallery-card group relative overflow-hidden bg-[#eef0f3] cursor-pointer",
-        item.featured && "sm:col-span-1"
-      )}
+      className="gallery-card group relative overflow-hidden bg-[#eef0f3] cursor-pointer"
       tabIndex={0}
       role="button"
       aria-pressed={active}
@@ -102,12 +144,12 @@ function GalleryCard({
         }
       }}
     >
-      <div className={cn("relative w-full overflow-hidden", item.featured ? "aspect-[3/4]" : "aspect-[3/4]")}>
+      <div className="relative w-full aspect-[4/3] overflow-hidden">
         <Image
           src={item.image}
           alt={item.alt}
           fill
-          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+          sizes="(max-width: 640px) 33vw, (max-width: 1024px) 20vw, 16vw"
           className={cn(
             "object-cover transition-transform duration-300 ease-out",
             item.objectPosition || "object-center",
@@ -118,16 +160,18 @@ function GalleryCard({
 
         <figcaption
           className={cn(
-            "gallery-caption pointer-events-none absolute inset-x-0 bottom-0 px-3 pb-3 pt-10",
+            "pointer-events-none absolute inset-x-0 bottom-0 px-2 pb-2 pt-8",
             "bg-gradient-to-t from-black/80 via-black/45 to-transparent",
             "transition-all duration-300 ease-out",
             active
               ? "opacity-100 translate-y-0"
-              : "opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0"
+              : "opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0"
           )}
         >
-          <p className="text-white text-sm font-semibold leading-snug">{item.title}</p>
-          <p className="text-white/85 text-xs mt-0.5 leading-snug">{item.subtitle}</p>
+          <p className="text-white text-[11px] sm:text-xs font-semibold leading-snug">{item.title}</p>
+          <p className="text-white/85 text-[10px] sm:text-[11px] mt-0.5 leading-snug line-clamp-2">
+            {item.subtitle}
+          </p>
         </figcaption>
       </div>
     </figure>
@@ -139,21 +183,21 @@ export function LeadershipSection() {
 
   return (
     <section className="border-y bg-white" aria-labelledby="gallery-heading">
-      <div className="container mx-auto px-4 py-8 md:py-10">
-        <div className="mb-5 md:mb-6 max-w-3xl">
+      <div className="container mx-auto px-4 py-6 md:py-8">
+        <div className="mb-4 max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-1">
             Government at a Glance
           </p>
-          <h2 id="gallery-heading" className="gov-section-title">
-            Leadership &amp; Government Initiatives
+          <h2 id="gallery-heading" className="text-xl md:text-2xl font-bold text-secondary tracking-tight">
+            Leadership &amp; Uttar Pradesh Initiatives
           </h2>
-          <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-            Leadership portraits and selected public photographs related to digital governance,
-            e-services and citizen-facing government initiatives. Hover or tap an image to view its caption.
+          <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">
+            Leadership portraits and selected public photographs from Uttar Pradesh governance,
+            infrastructure and digital initiatives. Hover or tap an image to view its caption.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 md:gap-3">
+        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 gap-1.5 sm:gap-2">
           {galleryItems.map((item) => (
             <GalleryCard
               key={item.id}
@@ -164,7 +208,7 @@ export function LeadershipSection() {
           ))}
         </div>
 
-        <p className="mt-3 text-[11px] text-muted-foreground leading-relaxed">
+        <p className="mt-2.5 text-[11px] text-muted-foreground leading-relaxed">
           Image credits: Publicly available official / Press Information Bureau photographs via
           Wikimedia Commons. Shown for institutional and informational reference only.
         </p>
